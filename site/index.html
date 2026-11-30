@@ -2,153 +2,200 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>David Awatere — infrastructure delivery, and four projects in progress</title>
-<meta name="description" content="Thirty years delivering telecoms and infrastructure at national scale in New Zealand, the UAE and Asia. Now building four projects about what a machine is allowed to do with money. CCIE 6844 (Emeritus).">
-<meta property="og:title" content="David Awatere — infrastructure delivery, and what a machine may spend">
-<meta property="og:description" content="Delivered New Zealand's fibre-to-the-home programme and its structural separation. Now: PayStage, VouchGuard, intel402 and 402board.">
-<meta property="og:image" content="/pfp.jpg">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="Thirty years delivering telecoms and infrastructure at national scale. Now four projects about what a machine is allowed to do with money.">
+<style>
+  :root{
+    --paper:#F6F3EB; --paper2:#F2F1EC; --stone:#DAD6CD; --stone2:#C9C4B8;
+    --ink:#1F1E1C; --ink2:#31302C; --muted:#6E6D69; --river:#3E5C76; --pass:#1F7A4D;
+    --mono:"JetBrains Mono","SF Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    background-image:radial-gradient(circle at 1px 1px, rgba(31,30,28,.035) 1px, transparent 0);background-size:4px 4px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  header{border-bottom:1px solid var(--stone);position:sticky;top:0;background:rgba(246,243,235,.88);backdrop-filter:blur(8px);z-index:5}
+  .bar{display:flex;align-items:center;gap:20px;height:66px}
+  .mark{width:24px;height:24px;flex:0 0 auto}
+  .wordmark{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+  nav{margin-left:auto;display:flex;gap:24px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  nav a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+  nav a:hover{color:var(--ink);border-color:var(--stone2)}
+  .hero{padding:86px 0 60px;border-bottom:1px solid var(--stone)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--river)}
+  h1{font-family:var(--serif);font-weight:400;font-size:66px;line-height:1.03;letter-spacing:-.02em;margin:20px 0 24px;max-width:20ch}
+  h1 em{font-style:italic}
+  .lede{font-size:19px;line-height:1.6;color:var(--ink2);max-width:58ch}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--stone)}
+  .fig{padding:24px 0;border-right:1px solid var(--stone)}
+  .fig:last-child{border-right:0}
+  .fig .n{font-family:var(--mono);font-size:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .fig .l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  section{padding:66px 0;border-bottom:1px solid var(--stone)}
+  h2{font-family:var(--serif);font-size:33px;font-weight:400;margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 34px;max-width:62ch;line-height:1.6}
+  /* the record: a career as a ledger */
+  .rec{width:100%;border-collapse:collapse;font-size:14px}
+  .rec th{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:0 16px 11px 0;border-bottom:1px solid var(--ink);font-weight:500}
+  .rec td{padding:17px 16px 17px 0;border-bottom:1px solid var(--stone);vertical-align:top;line-height:1.5}
+  .rec .y{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;width:104px}
+  .rec .p{font-family:var(--serif);font-size:18px}
+  .rec .d{color:var(--ink2);font-size:14.5px}
+  .rec .s{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.55}
+  .creds{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .cred{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--stone2);color:var(--ink2)}
+  .cred.ok{border-color:var(--river);color:var(--river)}
+  /* now: four projects */
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--stone);border-bottom:0}
+  .pr{padding:30px;border-bottom:1px solid var(--stone);border-right:1px solid var(--stone)}
+  .pr:nth-child(2n){border-right:0}
+  .pr h3{font-family:var(--serif);font-size:22px;font-weight:400;margin:0 0 4px}
+  .pr .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--river);margin-bottom:14px}
+  .pr p{color:var(--ink2);font-size:14.5px;line-height:1.6;margin:0 0 12px}
+  .pr .plain{color:var(--muted);font-size:13.5px;line-height:1.6;border-left:2px solid var(--stone2);padding-left:12px}
+  .pr a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--stone2)}
+  .pr a:hover{border-color:var(--river);color:var(--river)}
+  .contact{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+  .contact .big{font-family:var(--serif);font-size:30px;line-height:1.25;letter-spacing:-.01em}
+  .links{display:flex;flex-direction:column;gap:12px;font-family:var(--mono);font-size:12.5px}
+  .links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--stone2);padding-bottom:3px;display:inline-block}
+  .links a:hover{border-color:var(--river);color:var(--river)}
+  footer{padding:52px 0 44px;color:var(--muted);font-size:12px;font-family:var(--mono);letter-spacing:.04em}
+  footer .fam{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+  footer a{color:inherit;text-decoration:none;border-bottom:1px solid var(--stone2)}
+  footer a:hover{color:var(--ink)}
+  @media(max-width:860px){
+    h1{font-size:42px}.figures{grid-template-columns:1fr;}.fig{border-right:0;border-bottom:1px solid var(--stone)}
+    .proj{grid-template-columns:1fr}.pr{border-right:0}.contact{grid-template-columns:1fr}nav{display:none}.wrap{padding:0 20px}
+    .rec .y{width:auto}
+  }
+.portrait{width:132px;height:132px;border-radius:50%;object-fit:cover;border:1px solid var(--rule,#d8d2c4);margin-bottom:14px}
+.cred{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--rule,#d8d2c4);border-radius:999px;padding:2px 9px}
+.cred img{width:18px;height:18px}
+</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0B1020">
-<style>
-  :root{--ink:#0B1020;--ink2:#4A5262;--paper:#FFFFFF;--wash:#F5F6F8;--accent:#1A5F7A;--rule:#E3E6EB;--gold:#8A6A1F}
-  @media (prefers-color-scheme:dark){:root{--ink:#F2F3F6;--ink2:#AAB2C0;--paper:#0B1020;--wash:#121A2A;--accent:#7AA2B2;--rule:#233047;--gold:#D9B65A}}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  main{max-width:46rem;margin:0 auto;padding:3.5rem 1.5rem 5rem}
-  a{color:var(--accent)}
-  .hero{display:flex;gap:1.4rem;align-items:flex-start;flex-wrap:wrap}
-  .pfp{width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);flex:none}
-  .hero-text{flex:1 1 18rem;min-width:0}
-  .kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0}
-  h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.14;letter-spacing:-.025em;margin:.5rem 0 .8rem}
-  h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:3rem 0 1rem;font-weight:600}
-  p{margin:0 0 1rem;color:var(--ink2)}
-  strong{color:var(--ink);font-weight:600}
-  .lead{font-size:1.1rem;color:var(--ink)}
-  .creds{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
-  .cred{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--rule);border-radius:999px;
-        padding:.32rem .7rem;font-size:.78rem;color:var(--ink);background:var(--wash);text-decoration:none}
-  .cred img,.cred svg{width:18px;height:18px;flex:none}
-  .cred--gold{border-color:var(--gold);color:var(--gold)}
-  .card{border:1px solid var(--rule);border-radius:14px;padding:1.25rem 1.35rem;margin:1rem 0;background:var(--wash)}
-  .card h3{margin:0 0 .5rem;font-size:1.08rem;letter-spacing:-.01em}
-  .card h3 span{color:var(--ink2);font-weight:400;font-size:.92rem}
-  .plain{color:var(--ink);margin-bottom:.8rem;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:.9rem 1rem}
-  .plain p{margin:0 0 .55rem;color:var(--ink)}
-  .plain p:last-child{margin-bottom:0;color:var(--ink2)}
-  .plain ul{margin:.2rem 0 .7rem;padding-left:1.05rem}
-  .plain li{color:var(--ink2);margin:.25rem 0}
-  .plain li strong{color:var(--ink)}
-  .meta{font-size:.84rem;color:var(--ink2);margin:.6rem 0 0}
-  ul{margin:.4rem 0 1rem;padding-left:1.1rem;color:var(--ink2)}
-  hr{border:0;border-top:1px solid var(--rule);margin:3rem 0 1.5rem}
-  footer{font-size:.87rem;color:var(--ink2)}
-</style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person",
- "name":"David Awatere",
- "url":"https://awatere.pages.dev/",
- "image":"https://awatere.pages.dev/pfp.jpg",
- "jobTitle":"Infrastructure delivery",
- "knowsAbout":["telecommunications infrastructure","payment safety for AI agents","x402"],
- "hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CCIE 6844, Emeritus"},
- "sameAs":["https://github.com/hinetapora","https://paystage.xyz","https://vouchguard.app","https://intel402.xyz","https://402board.com"]}
-</script>
 </head>
 <body>
-<main>
-  <header class="hero">
-    <img class="pfp" src="/pfp.jpg" alt="David Awatere" width="96" height="96">
-    <div class="hero-text">
-      <p class="kicker">David Awatere · Málaga, Spain</p>
-      <h1>Thirty years of infrastructure delivery. Now four projects about what a machine is allowed to do with money.</h1>
-      <ul class="creds">
-        <li><a class="cred cred--gold" href="https://cciepilot.wordpress.com/ccie-hall-of-fame/" rel="noopener">
-          <img src="/ccie-emeritus.png" alt="CCIE Emeritus" width="20" height="20">
-          CCIE 6844 · Emeritus</a></li>
-        <li><span class="cred"><img src="/silver-fern.svg" alt="" aria-hidden="true">New Zealand</span></li>
-        <li><span class="cred"><img src="/rnzaf-roundel.svg" alt="" aria-hidden="true">RNZAF</span></li>
-      </ul>
-    </div>
-  </header>
+<header><div class="wrap bar">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+    <g transform="translate(23 8) scale(2.2)" fill="none" stroke="#1F1E1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+    </g>
+    <g fill="none" stroke="#3E5C76" stroke-width="2.6" stroke-linecap="round"><path d="M14 86 C34 78 44 92 58 86 C72 80 82 92 90 85"/></g>
+  </svg>
+  <span class="wordmark">Awatere</span>
+  <nav><a href="#record">Record</a><a href="#now">Now</a><a href="#contact">Contact</a></nav>
+</div></header>
 
-  <p class="lead" style="margin-top:1.6rem">I spent three decades turning complex, politically visible programmes into things that actually got built — telecoms networks, national broadband, structural separation, and the commercial machinery around them. Now I build small, sharp tools for the thing that comes next: software agents spending money.</p>
-
-<h2>What I've delivered</h2>
-  <p>New Zealand's <strong>fibre-to-the-home programme</strong>, including the structural separation of Telecom NZ into Spark (retail) and Chorus (wholesale), and the quasi-regulatory oversight of the wholesale operators from 2011 to 2021. A <strong>nationwide bulk infrastructure programme</strong> — publicly funded connectivity, security and safety technology to more than 600 locations, with 20+ subcontractors, cabinet papers, PMO, procurement and ministerial reporting. An <strong>emirate-wide telecoms programme</strong> at Etisalat in Abu Dhabi, an ITIL service desk, and a professional services practice built from scratch.</p>
-  <p>Earlier: avionics engineering in the Royal New Zealand Air Force — A-4K Skyhawks, 75 Squadron Ohakea, Exercise STARFISH and VANGUARD. A principal consultant at Orange during the years there were 42 certified internet experts in the country. Cisco <strong>CCIE</strong>, lifetime tenured, and an inventor on a patent for providing new communication services over existing wiring.</p>
-  <p>Business cases, policy, procurement, negotiation, recruitment, build, operate and transfer — across Hong Kong, Malaysia, Thailand, Singapore, China, the UAE, Australia and New Zealand.</p>
-
-  <h2>What I'm building now</h2>
-
-  <div class="card">
-    <h3><a href="https://paystage.xyz">PayStage</a> <span>— the check that runs before an agent pays</span></h3>
-    <div class="plain">
-      <p><strong>In plain words.</strong> Your AI assistant can buy things on its own. PayStage checks each purchase first:</p>
-      <ul>
-        <li>does it fit the amount you allowed, per purchase and per day?</li>
-        <li>is it going to someone on your list?</li>
-        <li>if not — stop it, or ask you first.</li>
-      </ul>
-      <p>You get a receipt for every decision. Like a company card with a limit that is actually checked.</p>
-    </div>
-    <p>An independent, read-only preflight for x402 payments. Before an AI agent signs anything it gets back <code>pay</code>, <code>review</code> or <code>do_not_pay</code>, with the rule that fired — caps, velocity windows, allow-lists, and a receipt for every decision.</p>
-    <p class="meta">Open source · no custody · no keys held · built on Base · work in progress</p>
+<div class="wrap">
+  <div class="hero">
+    <!-- the portrait is part of the record: the operator asked for it, and a page about a person that hides the person is odd -->
+    <img class="portrait" src="/pfp.jpg" alt="David Awatere" width="132" height="132" loading="eager">
+    <div class="kicker">Infrastructure delivery · Málaga, Spain</div>
+    <h1>Thirty years of things that got <em>built</em>. Now, four about what a machine may spend.</h1>
+    <p class="lede">Telecoms networks, national broadband, structural separation, and the commercial machinery around them — then
+      avionics before that. The current work is small and sharp: checks that run before a software agent pays for something.</p>
+    <div class="meta"><a class="cred" href="https://cciepilot.wordpress.com/ccie-hall-of-fame/" rel="noopener"><img src="/ccie-emeritus.png" alt="" width="18" height="18"> <b>CCIE 6844</b> · Emeritus</a><span><b>Emeritus</b> · NZ</span><span><b>RNZAF</b> · avionics</span><span><b>Base</b> · x402 since 2026</span></div>
   </div>
 
-  <div class="card">
-    <h3><a href="https://vouchguard.app">VouchGuard</a> <span>— the same limits, in a form a person can hold</span></h3>
-    <div class="plain">
-      <p><strong>In plain words.</strong> AI assistants spend money all day, and the first most companies hear of it is the invoice. VouchGuard gives each one a budget you can see:</p>
-      <ul>
-        <li><strong>a limit per purchase</strong> — one call can’t clear the account;</li>
-        <li><strong>a limit per day</strong> — a busy day can’t become a bill;</li>
-        <li><strong>who it may pay, and until when</strong> — one job, or two weeks;</li>
-        <li><strong>one tap to stop it</strong> — and anyone can scan the pass to check it is real.</li>
-      </ul>
-      <p>It lives in the wallet on your phone as a pass. No dashboard to remember.</p>
-    </div>
-    <p>A spending mandate on an Apple Wallet pass: per-purchase cap, a per-24h ceiling, an expiry and a revoke. The person paying can see what a teammate may spend without opening a dashboard; a counterparty can scan it and read the same state.</p>
-    <p class="meta">A record of authority, not a payment card · open source under MIT · rebrandable for your own business · work in progress</p>
+  <div class="figures">
+    <div class="fig"><div class="n">30</div><div class="l">years delivering</div></div>
+    <div class="fig"><div class="n">600+</div><div class="l">sites in one programme</div></div>
+    <div class="fig"><div class="n">8</div><div class="l">markets worked in</div></div>
+    <div class="fig"><div class="n">4</div><div class="l">projects now</div></div>
   </div>
 
-  <div class="card">
-    <h3><a href="https://intel402.xyz">intel402</a> <span>— what a seller is, before you pay one</span></h3>
-    <div class="plain">
-      <p><strong>In plain words.</strong> An assistant that can call anyone needs to know who it is calling first:</p>
-      <ul>
-        <li><strong>what does this seller actually offer?</strong> routes, prices, whether it is still answering;</li>
-        <li><strong>what does this category cost?</strong> the middle of the market, not one seller's number;</li>
-        <li><strong>what will N calls cost me here?</strong> before the first one is paid for.</li>
-      </ul>
-      <p>Sold one question at a time, at the size of the decision: one to three cents a call.</p>
+  <section id="record">
+    <h2>The record</h2>
+    <p class="sub">Programmes that were politically visible, and had to actually ship. Each line below is something delivered or
+      ran, not something proposed.</p>
+    <table class="rec">
+      <thead><tr><th>Years</th><th>Programme</th><th>What it was</th></tr></thead>
+      <tbody>
+        <tr><td class="y">2011–2021</td><td class="p">Fibre-to-the-home, New Zealand</td>
+          <td class="d">The national fibre programme, including the structural separation of Telecom NZ into Spark and Chorus, and
+            the quasi-regulatory oversight of the wholesale operators for a decade.
+            <div class="s">Retail/wholesale split · regulated access · a decade of oversight</div></td></tr>
+        <tr><td class="y">—</td><td class="p">National bulk infrastructure</td>
+          <td class="d">Publicly funded connectivity, security and safety technology to more than 600 locations, with 20+
+            subcontractors — cabinet papers, PMO, procurement and ministerial reporting.
+            <div class="s">600+ sites · 20+ subcontractors · ministerial reporting</div></td></tr>
+        <tr><td class="y">—</td><td class="p">Etisalat, Abu Dhabi</td>
+          <td class="d">An emirate-wide telecoms programme, an ITIL service desk, and a professional services practice built from
+            scratch.
+            <div class="s">Emirate-wide · ITIL · practice built from zero</div></td></tr>
+        <tr><td class="y">—</td><td class="p">Orange</td>
+          <td class="d">Principal consultant during the years there were 42 certified internet experts in the country.
+            <div class="s">Principal consultant</div></td></tr>
+        <tr><td class="y">earlier</td><td class="p">Royal New Zealand Air Force</td>
+          <td class="d">Avionics engineering — A-4K Skyhawks, 75 Squadron Ohakea, Exercise STARFISH and VANGUARD.
+            <div class="s">Avionics · 75 Squadron</div></td></tr>
+      </tbody>
+    </table>
+    <div class="creds">
+      <span class="cred ok">CCIE 6844 · lifetime tenured</span>
+      <span class="cred">Emeritus · New Zealand</span>
+      <span class="cred">Patent · communication services over existing wiring</span>
+      <span class="cred">Hong Kong · Malaysia · Thailand · Singapore · China · UAE · Australia · NZ</span>
     </div>
-    <p>Intelligence about x402 sellers, sold per call. The answers are derived from the catalogue and from live probes, and the page says which population each number is measured over.</p>
-    <p class="meta">Live · x402 · priced per call · reports its method</p>
-  </div>
+  </section>
 
-  <div class="card">
-    <h3><a href="https://402board.com">402board</a> <span>— the scoreboard for x402 sellers</span></h3>
-    <div class="plain">
-      <p><strong>In plain words.</strong> A league table nobody can buy a place on:</p>
-      <ul>
-        <li><strong>ranked by real settlements</strong> we can attribute to each seller, on Base mainnet;</li>
-        <li><strong>a reigning seller</strong> for the last hour, with a clock on it;</li>
-        <li><strong>a daily sprint</strong> that resets at midnight UTC, so the board is never stale.</li>
-      </ul>
-      <p>If a seller has no settled payment we can attribute, the board says exactly that.</p>
+  <section id="now">
+    <h2>What I am building now</h2>
+    <p class="sub">Four properties, one question: a software agent is about to spend money — is that allowed, is the price normal, and
+      what is the record afterwards?</p>
+    <div class="proj">
+      <div class="pr"><h3>PayStage</h3><div class="role">The check that runs before an agent pays</div>
+        <p>An independent, read-only preflight for x402 payments. Before an agent signs anything it gets back <b>pay</b>,
+          <b>review</b> or <b>do_not_pay</b>, with the rule that fired — caps, velocity windows, allow-lists, and a receipt for
+          every decision.</p>
+        <p class="plain">In plain words: a company card with a limit that is actually checked.</p>
+        <a href="https://paystage.xyz">paystage.xyz →</a></div>
+      <div class="pr"><h3>VouchGuard</h3><div class="role">The same limits, in a form a person can hold</div>
+        <p>A budget you can see for each assistant: a limit per purchase, a limit per day, who it may pay and until when, one tap to
+          stop it — and a pass anyone can scan to check.</p>
+        <p class="plain">In plain words: a card, not a config file.</p>
+        <a href="https://vouchguard.app">vouchguard.app →</a></div>
+      <div class="pr"><h3>intel402</h3><div class="role">Intelligence about x402 sellers, by the call</div>
+        <p>Before paying an unknown endpoint: does it answer, what does it charge, and is that price normal. Sold two cents at a time,
+          measured and dated.</p>
+        <p class="plain">In plain words: an assay office for other people's prices.</p>
+        <a href="https://intel402.xyz">intel402.xyz →</a></div>
+      <div class="pr"><h3>402board</h3><div class="role">Where the settlements actually land</div>
+        <p>A live board of x402 payees ranked by what they are actually paid, not by how many endpoints they list.</p>
+        <p class="plain">In plain words: a leaderboard made of receipts.</p>
+        <a href="https://402board.com">402board.com →</a></div>
     </div>
-    <p>A board of x402 sellers by attributed settlements, with the method stated on the page. Not a directory, and not an advertisement: a seller cannot pay for a place.</p>
-    <p class="meta">In progress · Base mainnet · method stated · no paid placement</p>
-  </div>
+  </section>
 
-  
-  <hr>
-  <footer>All four projects are work in progress and say so on their own sites. Reach me on <a href="https://github.com/hinetapora">GitHub</a>, or through either project.</footer>
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <div class="big">If you are doing something in this space and want a second pair of eyes on the money path, write.</div>
+        <p class="sub" style="margin-top:18px">Thirty years of getting complicated things built, applied to a problem that is very
+          young. I answer email.</p>
+      </div>
+      <div class="links">
+        <a href="https://paystage.xyz">paystage.xyz</a>
+        <a href="https://x.com/paystage_xyz">@paystage_xyz</a>
+        <a href="https://github.com/base-buzz/paystage">github.com/base-buzz/paystage</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </section>
+</div>
 
-</main>
+<footer><div class="wrap">
+  <div>David Awatere · Málaga, Spain · infrastructure delivery, and four projects in progress</div>
+  <div class="fam"><a href="https://paystage.xyz">PayStage</a><a href="https://vouchguard.app">VouchGuard</a><a href="https://intel402.xyz">intel402</a><a href="https://402board.com">402board</a></div>
+</div></footer>
 </body>
 </html>
