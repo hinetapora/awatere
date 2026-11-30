@@ -4,59 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Awatere — infrastructure delivery, and four projects in progress</title>
-<meta name="description" content="Thirty years delivering telecoms and infrastructure at national scale in New Zealand, the UAE and Asia. Now building four projects about what a machine is allowed to do with money.">
-<meta property="og:title" content="David Awatere — infrastructure, and what a machine may spend">
+<meta name="description" content="Thirty years delivering telecoms and infrastructure at national scale in New Zealand, the UAE and Asia. Now building four projects about what a machine is allowed to do with money. CCIE 6844 (Emeritus).">
+<meta property="og:title" content="David Awatere — infrastructure delivery, and what a machine may spend">
 <meta property="og:description" content="Delivered New Zealand's fibre-to-the-home programme and its structural separation. Now: PayStage, VouchGuard, intel402 and 402board.">
+<meta property="og:image" content="/pfp.jpg">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0B1020">
 <style>
-  :root{--ink:#0B1020;--ink2:#4A5262;--paper:#FFFFFF;--wash:#F5F6F8;--accent:#1A5F7A;--rule:#E3E6EB}
-  @media (prefers-color-scheme:dark){:root{--ink:#F2F3F6;--ink2:#AAB2C0;--paper:#0B1020;--wash:#121A2A;--accent:#7AA2B2;--rule:#233047}}
+  :root{--ink:#0B1020;--ink2:#4A5262;--paper:#FFFFFF;--wash:#F5F6F8;--accent:#1A5F7A;--rule:#E3E6EB;--gold:#8A6A1F}
+  @media (prefers-color-scheme:dark){:root{--ink:#F2F3F6;--ink2:#AAB2C0;--paper:#0B1020;--wash:#121A2A;--accent:#7AA2B2;--rule:#233047;--gold:#D9B65A}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  main{max-width:46rem;margin:0 auto;padding:4.5rem 1.5rem 6rem}
-  .kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-  h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;letter-spacing:-.025em;margin:.7rem 0 1rem}
-  h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:3.5rem 0 1rem;font-weight:600}
+  main{max-width:46rem;margin:0 auto;padding:3.5rem 1.5rem 5rem}
+  a{color:var(--accent)}
+  .hero{display:flex;gap:1.4rem;align-items:flex-start;flex-wrap:wrap}
+  .pfp{width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);flex:none}
+  .hero-text{flex:1 1 18rem;min-width:0}
+  .kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0}
+  h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.14;letter-spacing:-.025em;margin:.5rem 0 .8rem}
+  h2{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:3rem 0 1rem;font-weight:600}
   p{margin:0 0 1rem;color:var(--ink2)}
   strong{color:var(--ink);font-weight:600}
-  a{color:var(--accent)}
-  .lead{font-size:1.12rem;color:var(--ink)}
-  .card{border:1px solid var(--rule);border-radius:14px;padding:1.3rem 1.4rem;margin:1rem 0;background:var(--wash)}
-  .card h3{margin:0 0 .55rem;font-size:1.12rem;letter-spacing:-.01em}
-  .card h3 span{color:var(--ink2);font-weight:400;font-size:.95rem}
-  .plain{color:var(--ink);margin-bottom:.85rem}
-  .plain{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.1rem;margin:1rem 0}
-  .plain p{margin:0 0 .6rem;color:var(--ink)}
+  .lead{font-size:1.1rem;color:var(--ink)}
+  .creds{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+  .cred{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--rule);border-radius:999px;
+        padding:.32rem .7rem;font-size:.78rem;color:var(--ink);background:var(--wash);text-decoration:none}
+  .cred img,.cred svg{width:18px;height:18px;flex:none}
+  .cred--gold{border-color:var(--gold);color:var(--gold)}
+  .card{border:1px solid var(--rule);border-radius:14px;padding:1.25rem 1.35rem;margin:1rem 0;background:var(--wash)}
+  .card h3{margin:0 0 .5rem;font-size:1.08rem;letter-spacing:-.01em}
+  .card h3 span{color:var(--ink2);font-weight:400;font-size:.92rem}
+  .plain{color:var(--ink);margin-bottom:.8rem;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:.9rem 1rem}
+  .plain p{margin:0 0 .55rem;color:var(--ink)}
   .plain p:last-child{margin-bottom:0;color:var(--ink2)}
-  .plain ul{margin:.2rem 0 .8rem;padding-left:1.05rem}
-  .plain li{color:var(--ink2);margin:.28rem 0}
+  .plain ul{margin:.2rem 0 .7rem;padding-left:1.05rem}
+  .plain li{color:var(--ink2);margin:.25rem 0}
   .plain li strong{color:var(--ink)}
-  .meta{font-size:.85rem;color:var(--ink2);margin:.7rem 0 0}
+  .meta{font-size:.84rem;color:var(--ink2);margin:.6rem 0 0}
   ul{margin:.4rem 0 1rem;padding-left:1.1rem;color:var(--ink2)}
-  li{margin:.3rem 0}
-  hr{border:0;border-top:1px solid var(--rule);margin:3.5rem 0 1.5rem}
+  hr{border:0;border-top:1px solid var(--rule);margin:3rem 0 1.5rem}
   footer{font-size:.87rem;color:var(--ink2)}
+  .flags{display:flex;gap:1.5rem;flex-wrap:wrap;margin:2.5rem 0 0;padding:1rem 0 0;border-top:1px solid var(--rule)}
+  .flag{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--ink2)}
+  .flag img{width:34px;height:34px;object-fit:contain}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person",
  "name":"David Awatere",
  "url":"https://awatere.pages.dev/",
+ "image":"https://awatere.pages.dev/pfp.jpg",
  "jobTitle":"Infrastructure delivery",
  "knowsAbout":["telecommunications infrastructure","payment safety for AI agents","x402"],
+ "hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CCIE 6844, Emeritus"},
  "sameAs":["https://github.com/hinetapora","https://paystage.xyz","https://vouchguard.app","https://intel402.xyz","https://402board.com"]}
 </script>
 </head>
 <body>
 <main>
-  <p class="kicker">David Awatere · Málaga, Spain</p>
-  <h1>Thirty years of infrastructure delivery. Now four projects about what a machine is allowed to do with money.</h1>
-  <p class="lead">I spent three decades turning complex, politically visible programmes into things that actually got built — telecoms networks, national broadband, data centres, service desks. Lately the interesting problem is different: software that spends money on its own, and how anyone proves it was allowed to.</p>
+  <header class="hero">
+    <img class="pfp" src="/pfp.jpg" alt="David Awatere" width="96" height="96">
+    <div class="hero-text">
+      <p class="kicker">David Awatere · Málaga, Spain</p>
+      <h1>Thirty years of infrastructure delivery. Now four projects about what a machine is allowed to do with money.</h1>
+      <ul class="creds">
+        <li><a class="cred cred--gold" href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/expert/emeritus.html" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 6 22l6-2.6L18 22l-2.5-8.5"/></svg>
+          CCIE 6844 · Emeritus</a></li>
+        <li><span class="cred"><img src="/silver-fern.svg" alt="" aria-hidden="true">New Zealand</span></li>
+        <li><span class="cred"><img src="/rnzaf-roundel.svg" alt="" aria-hidden="true">RNZAF</span></li>
+      </ul>
+    </div>
+  </header>
 
-  <h2>What I've delivered</h2>
+  <p class="lead" style="margin-top:1.6rem">I spent three decades turning complex, politically visible programmes into things that actually got built — telecoms networks, national broadband, structural separation, and the commercial machinery around them. Now I build small, sharp tools for the thing that comes next: software agents spending money.</p>
+
+<h2>What I've delivered</h2>
   <p>New Zealand's <strong>fibre-to-the-home programme</strong>, including the structural separation of Telecom NZ into Spark (retail) and Chorus (wholesale), and the quasi-regulatory oversight of the wholesale operators from 2011 to 2021. A <strong>nationwide bulk infrastructure programme</strong> — publicly funded connectivity, security and safety technology to more than 600 locations, with 20+ subcontractors, cabinet papers, PMO, procurement and ministerial reporting. An <strong>emirate-wide telecoms programme</strong> at Etisalat in Abu Dhabi, an ITIL service desk, and a professional services practice built from scratch.</p>
   <p>Earlier: avionics engineering in the Royal New Zealand Air Force — A-4K Skyhawks, 75 Squadron Ohakea, Exercise STARFISH and VANGUARD. A principal consultant at Orange during the years there were 42 certified internet experts in the country. Cisco <strong>CCIE</strong>, lifetime tenured, and an inventor on a patent for providing new communication services over existing wiring.</p>
   <p>Business cases, policy, procurement, negotiation, recruitment, build, operate and transfer — across Hong Kong, Malaysia, Thailand, Singapore, China, the UAE, Australia and New Zealand.</p>
@@ -124,11 +149,15 @@
     <p class="meta">In progress · Base mainnet · method stated · no paid placement</p>
   </div>
 
-  <h2>How I work</h2>
-  <p>Decisive, brief, prepared. I value autonomy and directness, and I try to leave behind systems that do not need me in the room. In software that means the same thing it meant in infrastructure: the measurement next to the claim, and “unverified” treated as a complete sentence.</p>
-
+  
   <hr>
   <footer>All four projects are work in progress and say so on their own sites. Reach me on <a href="https://github.com/hinetapora">GitHub</a>, or through either project.</footer>
+
+  <div class="flags">
+    <span class="flag"><img src="/silver-fern.svg" alt="Silver fern flag of New Zealand"> Silver fern — the flag used by New Zealand's national teams</span>
+    <span class="flag"><img src="/rnzaf-roundel.svg" alt="Royal New Zealand Air Force roundel"> Roundel of the Royal New Zealand Air Force</span>
+    <span class="flag" style="font-size:.72rem">Flag and roundel © their authors, via Wikimedia Commons (CC BY-SA), used as identification.</span>
+  </div>
 </main>
 </body>
 </html>
