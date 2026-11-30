@@ -32,10 +32,13 @@
   .lede{font-size:19px;line-height:1.6;color:var(--ink2);max-width:58ch}
   .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .meta b{color:var(--ink);font-weight:600}
-  .figures{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--stone)}
-  .fig{padding:24px 0;border-right:1px solid var(--stone)}
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--stone);margin-top:8px}
+  /* The rule needs air on both sides or the number reads as clipped: 24px above and below, 22px beside, and none on the outer edges. */
+  .fig{padding:24px 22px;border-right:1px solid var(--stone)}
+  .fig:first-child{padding-left:0}
   .fig:last-child{border-right:0}
-  .fig .n{font-family:var(--mono);font-size:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .fig:last-child{border-right:0}
+  .fig .n{font-family:var(--mono);font-size:32px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .fig .l{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
   section{padding:66px 0;border-bottom:1px solid var(--stone)}
   h2{font-family:var(--serif);font-size:33px;font-weight:400;margin:0 0 10px;letter-spacing:-.01em}
@@ -79,6 +82,14 @@
 .portrait{width:132px;height:132px;border-radius:50%;object-fit:cover;border:1px solid var(--rule,#d8d2c4);margin-bottom:14px}
 .cred{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--rule,#d8d2c4);border-radius:999px;padding:2px 9px}
 .cred img{width:18px;height:18px}
+.contact-form{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.contact-form label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.contact-form input,.contact-form textarea{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--stone);background:transparent;color:inherit}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--rule,#d8d2c4);outline-offset:1px}
+.contact-form button{margin-top:14px;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 18px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.contact-form button:hover{background:currentColor;color:var(--paper,#f6f2e9)}
+.form-note{margin-top:10px;font-size:12px;line-height:1.55;color:var(--muted)}
+.form-note a{color:inherit}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -103,7 +114,7 @@
     <h1>Thirty years of things that got <em>built</em>. Now, four about what a machine may spend.</h1>
     <p class="lede">Telecoms networks, national broadband, structural separation, and the commercial machinery around them — then
       avionics before that. The current work is small and sharp: checks that run before a software agent pays for something.</p>
-    <div class="meta"><a class="cred" href="https://cciepilot.wordpress.com/ccie-hall-of-fame/" rel="noopener"><img src="/ccie-emeritus.png" alt="" width="18" height="18"> <b>CCIE 6844</b> · Emeritus</a><span><b>Emeritus</b> · NZ</span><span><b>RNZAF</b> · avionics</span><span><b>Base</b> · x402 since 2026</span></div>
+    <div class="meta"><a class="cred" href="https://cciepilot.wordpress.com/ccie-hall-of-fame/" rel="noopener" title="CCIE 6844, Emeritus — the hall of fame"><img src="/ccie-emeritus.png" alt="" width="18" height="18"> <b>CCIE 6844</b> · Emeritus</a><span><b>NZ</b></span><span><b>RNZAF</b> · avionics</span><span><b>Base</b> · x402 since 2026</span></div>
   </div>
 
   <div class="figures">
@@ -184,6 +195,27 @@
           young. I answer email.</p>
       </div>
       <div class="links">
+        <!--
+          A form on a static page needs something to receive the POST. This posts to FormSubmit, which relays to the address below and redirects
+          back here; the mailto beside it is the fallback for anyone who would rather not send through a third party, and the note under the form
+          says so in as many words. Nothing else on this page loads a third-party script.
+        -->
+        <form class="contact-form" action="https://formsubmit.co/basebuzz69@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="awatere.pages.dev — contact form">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" required autocomplete="email">
+          <label for="cf-message">What are you working on?</label>
+          <textarea id="cf-message" name="message" rows="4" required></textarea>
+          <button type="submit">Send</button>
+          <p class="form-note">This form is relayed by formsubmit.co to my chief of staff, who routes it. If you would rather not use a relay, mail
+            <a href="mailto:basebuzz69@gmail.com">basebuzz69@gmail.com</a> directly — it reaches the same inbox.</p>
+        </form>
+
         <a href="https://paystage.xyz">paystage.xyz</a>
         <a href="https://x.com/paystage_xyz">@paystage_xyz</a>
         <a href="https://github.com/base-buzz/paystage">github.com/base-buzz/paystage</a>
