@@ -165,29 +165,36 @@
 
   <section id="now">
     <h2>What I am building now</h2>
-    <p class="sub">Four properties, one question: a software agent is about to spend money — is that allowed, is the price normal, and
-      what is the record afterwards?</p>
-    <div class="proj">
-      <div class="pr"><h3>PayStage</h3><div class="role">The check that runs before an agent pays</div>
-        <p>An independent, read-only preflight for x402 payments. Before an agent signs anything it gets back <b>pay</b>,
-          <b>review</b> or <b>do_not_pay</b>, with the rule that fired — caps, velocity windows, allow-lists, and a receipt for
-          every decision.</p>
-        <p class="plain">In plain words: a company card with a limit that is actually checked.</p>
+    <p class="sub">Seven properties, one question: a software agent is about to spend money — is that allowed, is the price normal, and what is the record afterwards? <span id="pp-meta">Five live, two not yet serving.</span></p>
+    <div class="proj" id="proj" data-source-hash="ac76d249e9a6b148">
+      <div class="pr" data-domain="paystage.xyz"><h3>PayStage</h3><div class="role">A builder lands here, trusts the tooling, and installs one thing.</div>
+        <p>Next: #89 — n8n community node package</p>
+        <p class="plain"><b>live</b> · Nothing blocking.</p>
         <a href="https://paystage.xyz">paystage.xyz →</a></div>
-      <div class="pr"><h3>VouchGuard</h3><div class="role">The same limits, in a form a person can hold</div>
-        <p>A budget you can see for each assistant: a limit per purchase, a limit per day, who it may pay and until when, one tap to
-          stop it — and a pass anyone can scan to check.</p>
-        <p class="plain">In plain words: a card, not a config file.</p>
+      <div class="pr" data-domain="vouchguard.app"><h3>VouchGuard</h3><div class="role">An agent buys under a cap, without a human approving each payment.</div>
+        <p>Next: #667 — Make the data endpoints pass-payable and list them as VouchGuard approved payees</p>
+        <p class="plain"><b>live</b> · Nothing blocking.</p>
         <a href="https://vouchguard.app">vouchguard.app →</a></div>
-      <div class="pr"><h3>intel402</h3><div class="role">Intelligence about x402 sellers, by the call</div>
-        <p>Before paying an unknown endpoint: does it answer, what does it charge, and is that price normal. Sold two cents at a time,
-          measured and dated.</p>
-        <p class="plain">In plain words: an assay office for other people's prices.</p>
+      <div class="pr" data-domain="intel402.xyz"><h3>intel402</h3><div class="role">One call answers "is this seller real, and has anyone paid them".</div>
+        <p>Next: #649 — The `verified` column: cached intel402 calls for the top 100 and every new listing</p>
+        <p class="plain"><b>live</b> · Nothing blocking.</p>
         <a href="https://intel402.xyz">intel402.xyz →</a></div>
-      <div class="pr"><h3>402board</h3><div class="role">Where the settlements actually land</div>
-        <p>A live board of x402 payees ranked by what they are actually paid, not by how many endpoints they list.</p>
-        <p class="plain">In plain words: a leaderboard made of receipts.</p>
+      <div class="pr" data-domain="402board.com"><h3>402board</h3><div class="role">The number a stranger quotes about this market, with the method attached.</div>
+        <p>Next: #632 — 402board: live pipeline and per-event cards, so the board moves when reality moves</p>
+        <p class="plain"><b>live</b> · Nothing blocking.</p>
         <a href="https://402board.com">402board.com →</a></div>
+      <div class="pr" data-domain="the402pump.fun"><h3>the402pump</h3><div class="role">A dev opens it, sees a living thing, and tells their agent to compete — which generates real x402 traffic.</div>
+        <p>Next: #633 — 402board: Season 1 — a 7-day seller race, prize is the featured slot, not cash</p>
+        <p class="plain"><b>live</b> · Nothing blocking.</p>
+        <a href="https://the402pump.fun">the402pump.fun →</a></div>
+      <div class="pr" data-domain="mint402.xyz"><h3>mint402</h3><div class="role">A business with data runs `mint`, reviews the result, and is live and paid per call.</div>
+        <p>No row queued yet.</p>
+        <p class="plain"><b>registered</b> · Blocked: registered</p>
+        <a href="https://mint402.xyz">mint402.xyz →</a></div>
+      <div class="pr" data-domain="sift402.com"><h3>sift402</h3><div class="role">The operator can see what is being prospected, what the ETL is doing, and where every record came from.</div>
+        <p>No row queued yet.</p>
+        <p class="plain"><b>planned</b> · Blocked: planned</p>
+        <a href="https://sift402.com">sift402.com →</a></div>
     </div>
   </section>
 
@@ -233,5 +240,32 @@
   <div>Dave Awatere · Málaga, Spain · infrastructure delivery, and four projects in progress</div>
   <div class="fam"><a href="https://paystage.xyz">PayStage</a><a href="https://vouchguard.app">VouchGuard</a><a href="https://intel402.xyz">intel402</a><a href="https://402board.com">402board</a></div>
 </div></footer>
+  <script>
+    /* Keep this list current: read the generated index from paystage.xyz and refresh the
+       state words and next rows in place. The markup above is the no-JavaScript fallback,
+       so the page is correct even if the fetch fails — it just stops being live. */
+    (async () => {
+      const box = document.getElementById('proj');
+      if (!box) return;
+      try {
+        const res = await fetch('https://paystage.xyz/profile-projects.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const doc = await res.json();
+        if (!doc || doc.sourceHash === box.dataset.sourceHash) return;
+        const meta = document.getElementById('pp-meta');
+        if (meta) meta.textContent = `${doc.live} live, ${doc.count - doc.live} not yet serving.`;
+        for (const card of box.querySelectorAll('.pr[data-domain]')) {
+          const p = doc.properties.find((x) => x.domain === card.dataset.domain);
+          if (!p) continue;
+          const role = card.querySelector('.role');
+          const next = card.querySelector('p:not(.plain)');
+          const plain = card.querySelector('.plain');
+          if (role) role.textContent = p.oneSentence;
+          if (next) next.textContent = p.nextRow && p.nextRow.id ? `Next: #${p.nextRow.id} — ${p.nextRow.title}` : 'No row queued yet.';
+          if (plain) plain.innerHTML = `<b>${p.state}</b> · ${(p.blocking && p.blocking[0]) ? `Blocked: ${p.blocking[0]}` : 'Nothing blocking.'}`;
+        }
+      } catch { /* no update, no lie */ }
+    })();
+  </script>
 </body>
 </html>
